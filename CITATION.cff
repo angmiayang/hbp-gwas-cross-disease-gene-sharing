@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: HBP GWAS Cross-Disease Gene Sharing
+abstract: >-
+  Analysis code for an integrative post-GWAS study of six hepato-biliary-pancreatic
+  diseases: genetic correlation, shared loci, cross-disease gene evidence and
+  conditional overlap nulls.
+type: software
+authors:
+  - family-names: Ang
+    given-names: Mia Yang
+    affiliation: >-
+      Department of Biomedical Sciences, Jeffrey Cheah Sunway Medical School,
+      Faculty of Medical and Life Sciences, Sunway University, Sunway City,
+      Petaling Jaya, Selangor, Malaysia
+repository-code: https://github.com/angmiayang/hbp-gwas-cross-disease-gene-sharing
+license: MIT
+keywords:
+  - GWAS
+  - genetic correlation
+  - hepatobiliary disease
+  - pancreatic disease
+  - gene prioritisation
