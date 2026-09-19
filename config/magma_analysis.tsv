@@ -1,0 +1,12 @@
+parameter	primary_value	sensitivity
+genome_build	GRCh37	NA
+gene_location	reference/magma/NCBI37.3/NCBI37.3.gene.loc	NA
+ld_reference	reference/magma/g1000_eur/g1000_eur	NA
+gene_window_kb	10,10	0,0
+gene_model	snp-wise=mean	NA
+pvalue_lower_truncation	1e-300	NA
+duplicate_snp_policy	drop_all_occurrences_per_synonym_collided_reference_target	STOP_if_collision_rate_gt_0.001;CONDITIONAL_if_gt_0.0001
+gene_significance	Bonferroni_0.05_per_trait	BH_FDR_0.05_exploratory
+shared_core_gene	Bonferroni_significant_in_at_least_2_core_traits	thresholds_3_and_4
+extended_mhc_grch37	chr6:25000000-34000000	exclude_and_recalculate_multiplicity
+hcc_scope	malignant_extension	excluded_from_core_trait_count

@@ -1,0 +1,8 @@
+trait_id	analysis_scope	gwas_n	observed_h2	h2_z	input_path	decision	reason
+masld_proxy	core_conditional	778614	0.0016	2.66667	data_processed/twas/inputs/masld_proxy.gtex_v8_en_phi.tsv.gz	RUN_CONDITIONAL	Model recovery passes; LDSC h2 Z below 4 so interpret TWAS cautiously
+cirrhosis	core	1580010	0.0043	6.14286	data_processed/twas/inputs/cirrhosis.gtex_v8_en_phi.tsv.gz	RUN_PRIMARY	Model recovery and LDSC h2 pass; N is median across matched model SNPs
+gallstones	core	377000	0.035	8.97436	data_processed/twas/inputs/gallstones.gtex_v8_en_phi.tsv.gz	RUN_PRIMARY	Model recovery and LDSC h2 pass
+acute_pancreatitis	core	855309	0.0034	5.66667	data_processed/twas/inputs/acute_pancreatitis.gtex_v8_en_phi.tsv.gz	RUN_PRIMARY	Model recovery and LDSC h2 pass
+pbc	core	24510	0.4406	8.62231	data_processed/twas/inputs/pbc.gtex_v8_en_phi.tsv.gz	HOLD_LOW_COVERAGE	Union model SNP recovery 44.1%; liver 42.3%; whole blood 39.9%
+psc	core	14890	0.2436	4.65774	data_processed/twas/inputs/psc.gtex_v8_en_phi.tsv.gz	HOLD_LOW_COVERAGE	Union model SNP recovery 58.9%; liver 57.3%; whole blood 55.8%
+hepatocellular_carcinoma	malignant_extension_conditional	1435810	0.0015	3	data_processed/twas/inputs/hepatocellular_carcinoma.gtex_v8_en_phi.tsv.gz	RUN_EXTENSION_CONDITIONAL	Model recovery passes; LDSC h2 Z below 4; N is median across matched model SNPs

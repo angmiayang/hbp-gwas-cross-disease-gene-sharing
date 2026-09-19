@@ -1,0 +1,24 @@
+parameter	primary_value	sensitivity_or_note
+core_diseases	masld_proxy,cirrhosis,gallstones,acute_pancreatitis,pbc,psc	HCC is excluded from core disease breadth
+malignant_extension	hepatocellular_carcinoma	Overlay only; never changes primary hub discovery
+gene_key	uppercase_gene_symbol	Retain Entrez and Ensembl identifiers for traceability
+magma_source	results/magma/summary/significant_genes_primary.tsv	Primary 10 kb MAGMA, per-trait Bonferroni P <= 0.05
+twas_source	results/twas_integrated/summary/significant_gene_trait_summary.tsv	Global Bonferroni family across 1684526 integrated tests
+pbc_twas	NA	Unavailable because frozen SNP and gene recovery gates failed; never encode as zero
+acute_pancreatitis_twas	0_significant_genes	TWAS was run and passed technical eligibility, but no association passed the global threshold
+disease_breadth	MAGMA_significant_core_trait_count	Each disease counts at most once; TWAS breadth is reported separately
+shared_gene	MAGMA_Bonferroni_significant_in_at_least_2_core_diseases	Threshold >=3 reported separately
+primary_ppi_input	shared_gene_and_outside_extended_MHC	Extended MHC is GRCh37 chr6:25000000-34000000
+ppi_sensitivity_input	shared_gene_including_extended_MHC	Sensitivity only because long-range LD can create correlated gene associations
+multimodal_consensus	primary_ppi_input_and_TWAS_significant_in_at_least_1_eligible_core_disease	TWAS is orthogonal support, not an eligibility requirement for PBC
+pbc_shared_candidate	primary_ppi_input_and_PBC_MAGMA_significant	TWAS support in another eligible core disease is annotated separately
+ppi_species	Homo_sapiens_taxonomy_9606	Use the official STRING release current at execution and record its version
+ppi_network_type	physical	Functional STRING network may be used only as a labelled sensitivity analysis
+ppi_score_threshold	0.700	High-confidence interactions
+ppi_go_gate	mapped_nodes>=10;mapped_fraction>=0.70;ppi_enrichment_p<0.05	If failed, report mapping but do not claim network hubs
+component_gate	largest_connected_component_fraction>=0.50	If failed, do not interpret a global centrality hierarchy
+hub_metrics	degree,betweenness,closeness,MCC,MNC,EPC	Metric definitions and software versions must be recorded
+hub_consensus	median_metric_percentile>=network_90th_percentile_and_top20pct_in_at_least_3_of_6_metrics	Ties use average ranks; no manual additions
+hub_validation	MAGMA_disease_breadth,TWAS_breadth,PBC_representation	Do not validate centrality using another network property
+hub_empirical_test	label_permutation_within_primary_PPI_universe	100000 permutations; exact enumeration if smaller
+random_seed	20260813	Use for all stochastic network validation

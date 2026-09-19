@@ -1,0 +1,191 @@
+schema_version: "1.2"
+
+study:
+  id: hbp_cross_trait_gwas
+  working_name: Hepato-Biliary-Pancreatic cross-trait GWAS
+  primary_ancestry: European
+  interpretation: The HBP axis is a falsifiable hypothesis, not an assumed result.
+  decision_status: final_analysis_panel_frozen
+  decision_date: "2026-08-12"
+
+panel_policy:
+  target_traits: 7
+  confirmatory_core_traits: 6
+  conditional_extension_traits: 1
+  excluded_traits: 2
+  force_target_count: false
+  replacement_policy:
+    allow_alternative_gwas_for_same_phenotype: true
+    add_different_disease_to_preserve_trait_count: false
+    prohibited_count_only_replacements:
+      - pancreatic_cancer
+      - cholecystitis
+      - autoimmune_hepatitis
+      - quantitative_liver_biomarker
+  supported_final_designs:
+    preferred_seven_trait: Six core diseases plus HCC when all method-specific gates pass.
+    core_only_six_trait: Six core diseases when HCC fails or is omitted.
+    gallstone_exclusion_sensitivity: Repeat the core analysis without gallstones to test power dominance; this is not a replacement panel.
+  global_ldsc_story_go_if:
+    minimum_core_traits_passing_ldsc: 5
+    require_category_representation:
+      liver: 1
+      biliary: 1
+      pancreatic: 1
+  global_ldsc_story_stop_if:
+    - Fewer than five core traits pass LDSC eligibility.
+    - Any liver, biliary, or pancreatic category is absent after LDSC QC.
+  change_control: Phenotype substitutions or tier changes require scientific justification and user approval.
+
+method_eligibility:
+  any_analysis:
+    require:
+      - Full genome-wide summary statistics are accessible.
+      - Genome build and effect-allele convention are recoverable.
+      - Ancestry is compatible with the selected LD reference or analysed separately.
+      - SNP coverage is adequate for the intended method.
+  ldsc_primary:
+    require:
+      - Positive SNP heritability.
+      - Heritability Z-score is at least 4.
+      - At least 200000 matched HapMap3 SNPs.
+      - LDSC regression converges without unresolved diagnostic failure.
+    pairwise_primary_require:
+      - Genetic-correlation standard error is at most 0.20.
+      - Absolute estimated genetic correlation is at most 1.
+    exploratory_only_if:
+      - Heritability Z-score is at least 2 but below 4.
+      - Genetic-correlation standard error is above 0.20 but at most 0.30.
+    exclude_from_clustering_if:
+      - Heritability Z-score is below 2 or heritability is nonpositive.
+      - Genetic-correlation standard error exceeds 0.30.
+      - Regression does not converge or absolute genetic correlation exceeds 1.
+  loci_and_magma:
+    ldsc_failure_is_automatic_exclusion: false
+    require:
+      - Genome-wide summary statistics pass build, allele, and variant-level QC.
+      - An ancestry-matched LD reference is available.
+  twas:
+    ldsc_failure_is_automatic_exclusion: false
+    require:
+      - Alleles and build are compatible with the prediction models.
+      - Model-SNP recovery passes the prespecified TWAS checkpoint.
+
+phenotypes:
+  - id: masld_proxy
+    preferred_name: NAFLD-coded MASLD proxy
+    category: liver
+    role: confirmatory_core
+    analysis_status: selected_core
+    include_by_default: true
+    interpretation_rule: Retain the source phenotype label and do not claim exact contemporary MASLD ascertainment.
+    required_sensitivities:
+      - alternative_same_phenotype_gwas_if_available
+      - leave_masld_out
+
+  - id: cirrhosis
+    preferred_name: All-cause liver fibrosis/cirrhosis
+    category: liver
+    role: confirmatory_core
+    analysis_status: selected_core
+    include_by_default: true
+    interpretation_rule: Treat as an etiologically heterogeneous downstream phenotype, not a single causal disease.
+    required_sensitivities:
+      - european_vs_trans_ancestry_if_available
+      - leave_cirrhosis_out
+
+  - id: gallstones
+    preferred_name: Gallstone disease (cholelithiasis)
+    category: biliary
+    role: confirmatory_core
+    analysis_status: selected_core_provenance_resolved
+    include_by_default: true
+    dataset_interpretation: The Catalog file contains the European UK Biobank discovery GWAS, not the UK Biobank-FinnGen meta-analysis described by study-level metadata.
+    fixed_sample_size:
+      cases: 28627
+      controls: 348373
+      total: 377000
+    statistic_rule:
+      effect_direction: sign_of_log_odds_ratio
+      association_strength: p_value
+      standard_error: Do not use because it is not fully concordant with the published odds-ratio and P-value statistics.
+      zero_p_values: Replace the 22 exported zero values with a conservative numeric floor of 1e-300 during harmonisation.
+    method_status:
+      ldsc: GO after INFO, MAF, HapMap3 and allele QC; use N-cas and N-con.
+      magma: GO after INFO and allele QC; use P and N=377000.
+      twas: CONDITIONAL on a validated P-plus-OR or derived signed-Z route and model-SNP recovery; do not use raw SE.
+    decision_basis: Six tested lead variants reproduce the published UK Biobank table rather than the meta-analysis table; all 14692573 rows carry N=377000.
+    interpretation_rule: Quantify and test for dominance caused by its substantially greater discovery power.
+    required_sensitivities:
+      - alternative_same_phenotype_gwas_if_available
+      - leave_gallstones_out
+
+  - id: acute_pancreatitis
+    preferred_name: Acute pancreatitis
+    category: pancreatic
+    role: confirmatory_core
+    analysis_status: selected_core
+    include_by_default: true
+    interpretation_rule: Acknowledge etiological heterogeneity and established gallstone-pancreatitis genetic correlation.
+    required_sensitivities:
+      - alternative_same_phenotype_gwas_if_available
+      - leave_acute_pancreatitis_out
+
+  - id: chronic_pancreatitis
+    preferred_name: Chronic pancreatitis
+    category: pancreatic
+    role: excluded_final_design
+    analysis_status: excluded
+    include_by_default: false
+    exclusion_reason: The available GWAS is a European-East Asian meta-analysis without a compatible ancestry-specific primary file or LD strategy.
+    raw_data_policy: Preserve the downloaded file and QC evidence for provenance; do not include it in primary or supplementary association analyses.
+
+  - id: pbc
+    preferred_name: Primary biliary cholangitis
+    category: biliary
+    role: confirmatory_core
+    analysis_status: selected_core
+    include_by_default: true
+    interpretation_rule: Preserve as an immune-biliary anchor; analyse HLA and non-HLA architecture separately.
+    required_sensitivities:
+      - larger_same_phenotype_gwas_if_accessible
+      - exclude_extended_mhc
+      - leave_pbc_out
+
+  - id: psc
+    preferred_name: Primary sclerosing cholangitis
+    category: biliary
+    role: confirmatory_core
+    analysis_status: selected_core
+    include_by_default: true
+    interpretation_rule: Preserve as an immune-biliary anchor; analyse HLA and non-HLA architecture separately.
+    required_sensitivities:
+      - exclude_extended_mhc
+      - leave_psc_out
+
+  - id: alcohol_related_liver_disease
+    preferred_name: Alcohol-related liver disease
+    category: liver
+    role: excluded_final_design
+    analysis_status: excluded
+    include_by_default: false
+    exclusion_reason: No eligible GWAS Catalog study provides full ancestry-compatible disease summary statistics.
+    raw_data_policy: Preserve candidate metadata only; do not add a replacement phenotype to maintain the trait count.
+
+  - id: hepatocellular_carcinoma
+    preferred_name: Hepatocellular carcinoma
+    category: liver
+    role: conditional_malignant_extension
+    analysis_status: prespecified_conditional_extension
+    include_by_default: false
+    retain_for_global_ldsc_if:
+      - Full European-ancestry summary statistics are publicly accessible.
+      - European subset sample counts and build are verified.
+      - GWAS QC and LDSC primary eligibility criteria are met.
+    retain_for_loci_or_gene_analysis_if:
+      - Full ancestry-compatible summary statistics pass method-specific QC.
+    failure_action: Omit without substituting another malignancy.
+    interpretation_rule: Analyse as a malignant extension and distinguish shared susceptibility from mediation through cirrhosis.
+    required_sensitivities:
+      - exclude_hepatocellular_carcinoma
+      - analyse_with_and_without_cirrhosis_context

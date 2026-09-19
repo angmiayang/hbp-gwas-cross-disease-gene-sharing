@@ -1,0 +1,8 @@
+trait_id	analysis_scope	cases	controls	study_total_n	n_source	ignore_columns	info_min
+masld_proxy	core	8434	770180	778614	fixed_total	INFO	NA
+cirrhosis	core	15225	1564786	1580011	per_variant	INFO	NA
+gallstones	core	28627	348373	377000	fixed_total	NA	0.8
+acute_pancreatitis	core	10630	844679	855309	fixed_total	INFO	NA
+pbc	core	8021	16489	24510	fixed_total	INFO,EAF	NA
+psc	core	2871	12019	14890	fixed_total	NA	0.8
+hepatocellular_carcinoma	malignant_extension	3748	1861536	1865284	per_variant	INFO	NA

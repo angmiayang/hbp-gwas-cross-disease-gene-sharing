@@ -1,0 +1,8 @@
+trait_id	label	category	analysis_scope	input_path
+masld_proxy	NAFLD-coded MASLD proxy	liver	core	data_processed/harmonised/masld_proxy.grch37.canonical.tsv.gz
+cirrhosis	All-cause liver fibrosis/cirrhosis	liver	core	data_processed/harmonised/cirrhosis.grch37.canonical.tsv.gz
+gallstones	Gallstone disease	biliary	core	data_processed/harmonised/gallstones.grch37.canonical.tsv.gz
+acute_pancreatitis	Acute pancreatitis	pancreatic	core	data_processed/harmonised/acute_pancreatitis.grch37.canonical.tsv.gz
+pbc	Primary biliary cholangitis	biliary	core	data_processed/harmonised/pbc.grch37.canonical.tsv.gz
+psc	Primary sclerosing cholangitis	biliary	core	data_processed/harmonised/psc.grch37.canonical.tsv.gz
+hepatocellular_carcinoma	Hepatocellular carcinoma	liver	malignant_extension	data_processed/harmonised/hepatocellular_carcinoma.grch37.canonical.tsv.gz

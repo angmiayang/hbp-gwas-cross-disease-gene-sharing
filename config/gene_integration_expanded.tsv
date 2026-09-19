@@ -1,0 +1,27 @@
+parameter	value	note
+analysis_id	evidence_expanded_v1	De novo integration; historical 18-gene set is not an input
+core_diseases	masld_proxy,cirrhosis,gallstones,acute_pancreatitis,pbc,psc	Membership is determined from these six diseases only
+malignant_extension	hepatocellular_carcinoma	Annotation overlay only
+gwas_build	GRCh37	GWAS, clumping reference and MHC interval
+gencode_release	19	GENCODE v19 GRCh37 gene coordinates
+regulomedb_release	2.2	Versioned ENCODE-hosted GTEx v8 significant eQTL files
+regulomedb_eqtl_build	GRCh38	Variant rsIDs are resolved to GRCh38 before exact allele matching
+r1_p_max_exclusive	5e-8	Genome-wide-significant independent index variants
+r2_p_min_inclusive	5e-8	Suggestive tier lower bound
+r2_p_max_exclusive	1e-6	Suggestive tier upper bound
+clump_r2	0.10	Joint R1/R2 PLINK clumping
+clump_kb	1000	Joint R1/R2 PLINK clumping window
+ldproxy_population	CEU	CKM-compatible LDlink population
+ldproxy_r2_min	0.80	Proxy inclusion threshold
+ldproxy_window_bp	500000	Symmetric LDproxy window
+m1_definition	MAGMA phenotype-specific Bonferroni P<=0.05	Primary MAGMA tier
+m2_definition	MAGMA phenotype-specific BH-FDR q<0.05	Expanded MAGMA tier
+t1_definition	Bonferroni across all coverage-eligible core gene-tissue tests	Core and HCC extension use separate families
+t2_definition	Phenotype-specific BH-FDR q<0.05 among coverage-eligible tests	Expanded TWAS tier
+twas_model_coverage_min	0.80	n_snps_used divided by n_snps_in_model
+extended_mhc_grch37	chr6:25000000-34000000	Primary outputs exclude qualifying MHC evidence
+ppi_a_definition	at least 2 qualifying modalities across core diseases	eQTL, MAGMA and TWAS are modalities, not statistically independent replications
+ppi_b_definition	qualifying evidence in at least 2 core diseases	Each disease counts once
+ppi_c_definition	union of R1,R2,M1,M2,T1,T2	Exploratory comprehensive universe
+m3_t3_policy	supplementary_only	Cannot independently qualify a gene for PPI-C
+

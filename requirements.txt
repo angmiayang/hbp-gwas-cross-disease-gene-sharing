@@ -1,0 +1,14 @@
+# Python dependencies for the analysis scripts.
+#
+# networkx is pinned to the version the network analysis actually used
+# (recorded in the original run as config/ppi_network_requirements.txt).
+networkx==3.6.1
+
+# The original run did not record versions for the following. Pin them to
+# whatever you validate against before publishing.
+numpy
+pandas
+scipy
+
+# Note: LDSC ships its own environment (numpy 1.23.1, pandas 1.3.3, scipy 1.7.3)
+# and should be installed separately from its own requirements, not from this file.
